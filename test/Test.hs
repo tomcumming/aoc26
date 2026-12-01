@@ -11,9 +11,12 @@ day1 :: TestTree
 day1 =
   testGroup
     "Day 1"
-    [ testCase "Day 1 part 1" $ do
+    [ testCase "Part 1" $ do
         inpt <- Day1.parse inptStr
-        186276 @=? Day1.part1 inpt
+        186276 @=? Day1.part1 inpt,
+      testCase "Part 2" $ do
+        inpt <- Day1.parse inptStr
+        193050 @=? Day1.part2 inpt
     ]
   where
     inptStr = "57\n57\n55\n57\n76\n78\n57\n45\n43\n78\n43\n76\n43\n78\n57\n45\n57\n76\n43\n43\n76"
