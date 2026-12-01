@@ -1,0 +1,30 @@
+cabal-version: 3.14
+name: aoc26
+
+version: 0.1.0.0
+
+license: GPL-3.0-or-later
+license-file: LICENSE
+
+common shared
+    default-language: GHC2024
+    default-extensions: OverloadedStrings
+    ghc-options: -Wall
+    build-depends: base, text, containers
+
+library
+    import: shared
+    hs-source-dirs: src
+    exposed-modules:
+        AOC.Day1
+        AOC.Utils
+
+test-suite aoc26-test
+    import: shared
+    type: exitcode-stdio-1.0
+    hs-source-dirs: test
+    main-is: Test.hs
+    build-depends:
+        aoc26,
+        tasty,
+        tasty-hunit,
