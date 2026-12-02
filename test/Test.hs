@@ -38,5 +38,11 @@ day2 =
           [("obbvb", 16), ("roygbv", 11), ("vbgyor", 30), ("vvvvvv", 35)]
         $ \(inStr, expected) -> do
           inpt <- Day2.parse inStr
-          expected @=? Day2.part1 inpt
+          expected @=? Day2.part1 inpt,
+      testCase "Part 2"
+        $ forM_
+          [("rrbbyy", 32), ("vrvbvg", 33), ("groovyyoyo", 55), ("roygbvroygbvroygbv", 103)]
+        $ \(inStr, expected) -> do
+          inpt <- Day2.parse inStr
+          expected @=? Day2.part2 inpt
     ]

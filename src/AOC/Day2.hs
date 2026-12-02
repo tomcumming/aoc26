@@ -2,6 +2,7 @@ module AOC.Day2
   ( Vert (..),
     parse,
     part1,
+    part2,
   )
 where
 
@@ -9,7 +10,10 @@ import Control.Category ((>>>))
 import Control.Monad (guard)
 import Data.Char (toUpper)
 import Data.Function ((&))
+import Data.List qualified as List
+import Data.Map qualified as M
 import Data.Maybe (listToMaybe)
+import Data.Ord (Down (Down))
 import Data.Text qualified as T
 
 data Vert
@@ -42,7 +46,23 @@ part1 = go Red
       [] -> 0
       v : vs -> distance x v + go v vs
 
+part2 :: [Vert] -> Int
+part2 =
+  fmap (`M.singleton` (1 :: Int))
+    >>> M.unionsWith (+)
+    >>> M.assocs
+    >>> go Red
+  where
+    go :: Vert -> [(Vert, Int)] -> Int
+    go x =
+      List.sortOn (fst >>> distance x >>> Down) >>> \case
+        [] -> 0
+        (y, cnt) : rest -> distance x y + pred cnt * cycleDist + go y rest
+
+cycleDist :: Int
+cycleDist = 1 + fromEnum @Vert maxBound
+
 distance :: Vert -> Vert -> Int
 distance x y
   | fromEnum x < fromEnum y = fromEnum y - fromEnum x
-  | otherwise = 1 + fromEnum @Vert maxBound - (fromEnum x - fromEnum y)
+  | otherwise = cycleDist - (fromEnum x - fromEnum y)
