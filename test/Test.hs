@@ -1,11 +1,19 @@
 module Main (main) where
 
 import AOC.Day1 qualified as Day1
+import AOC.Day2 qualified as Day2
+import Data.Foldable (forM_)
 import Test.Tasty (TestTree, defaultMain, testGroup)
 import Test.Tasty.HUnit (testCase, (@=?))
 
 main :: IO ()
-main = defaultMain day1
+main =
+  defaultMain $
+    testGroup
+      "AOC"
+      [ day1,
+        day2
+      ]
 
 day1 :: TestTree
 day1 =
@@ -20,3 +28,15 @@ day1 =
     ]
   where
     inptStr = "57\n57\n55\n57\n76\n78\n57\n45\n43\n78\n43\n76\n43\n78\n57\n45\n57\n76\n43\n43\n76"
+
+day2 :: TestTree
+day2 =
+  testGroup
+    "Day 2"
+    [ testCase "Part 1"
+        $ forM_
+          [("obbvb", 16), ("roygbv", 11), ("vbgyor", 30), ("vvvvvv", 35)]
+        $ \(inStr, expected) -> do
+          inpt <- Day2.parse inStr
+          expected @=? Day2.part1 inpt
+    ]

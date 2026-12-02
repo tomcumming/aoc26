@@ -17,6 +17,7 @@ library
     hs-source-dirs: src
     exposed-modules:
         AOC.Day1
+        AOC.Day2
         AOC.Repl
         AOC.Utils
 
