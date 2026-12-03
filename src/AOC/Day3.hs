@@ -5,7 +5,6 @@ import Control.Monad (guard)
 import Data.Bifunctor (first)
 import Data.Function ((&))
 import Data.Functor ((<&>))
-import Data.Map qualified as M
 import Data.Set qualified as S
 import Data.Text qualified as T
 
@@ -39,26 +38,15 @@ part1 = squares >>> length
       pure ()
 
 part2 :: S.Set V2 -> Int
-part2 = index >>> squares >>> length
+part2 = squares >>> length
   where
-    index :: S.Set V2 -> M.Map Int (S.Set Int)
-    index =
-      S.toList
-        >>> fmap (\(V2 x y) -> (x, S.singleton y))
-        >>> M.fromListWith (<>)
-
-    memberIndex :: M.Map Int (S.Set Int) -> V2 -> Bool
-    memberIndex vs (V2 x y) = vs M.!? x & maybe False (S.member y)
-
-    squares :: M.Map Int (S.Set Int) -> [()]
+    squares :: S.Set V2 -> [()]
     squares vs = do
-      tl <- do
-        (x, ys) <- M.assocs vs
-        S.toList ys <&> V2 x
+      tl <- S.toList vs
       tr <- do
-        (x, ys) <- M.split (v2X tl) vs & snd & M.assocs
-        y <- S.split (v2Y tl & pred) ys & snd & S.toList
-        V2 x y & pure
+        tr <- S.split (V2 (v2X tl) maxBound) vs & snd & S.toList
+        v2Y tr >= v2Y tl & guard
+        pure tr
 
       let sx = v2X tr - v2X tl
       let sy = v2Y tr - v2Y tl
@@ -66,6 +54,6 @@ part2 = index >>> squares >>> length
       let br = V2 (v2X tr - sy) (v2Y tr + sx)
       let bl = V2 (v2X tl - sy) (v2Y tl + sx)
 
-      memberIndex vs br && memberIndex vs bl & guard
+      S.member br vs && S.member bl vs & guard
 
       pure ()
