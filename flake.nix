@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
   };
   outputs = { self, nixpkgs }:
     let
@@ -12,8 +12,8 @@
       devShells = forAllSystems (pkgs: {
         default = pkgs.mkShell {
           packages = [
-            (pkgs.haskell-language-server.override { supportedGhcVersions = [ "9123" ]; })
-            pkgs.haskell.compiler.ghc9123
+            (pkgs.haskell-language-server.override { supportedGhcVersions = [ "914" ]; })
+            pkgs.haskell.compiler.ghc914
             pkgs.cabal-install
             pkgs.ormolu
           ];
