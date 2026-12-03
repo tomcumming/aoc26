@@ -2,6 +2,7 @@ module Main (main) where
 
 import AOC.Day1 qualified as Day1
 import AOC.Day2 qualified as Day2
+import AOC.Day3 qualified as Day3
 import Data.Foldable (forM_)
 import Test.Tasty (TestTree, defaultMain, testGroup)
 import Test.Tasty.HUnit (testCase, (@=?))
@@ -12,7 +13,8 @@ main =
     testGroup
       "AOC"
       [ day1,
-        day2
+        day2,
+        day3
       ]
 
 day1 :: TestTree
@@ -45,4 +47,26 @@ day2 =
         $ \(inStr, expected) -> do
           inpt <- Day2.parse inStr
           expected @=? Day2.part2 inpt
+    ]
+
+day3 :: TestTree
+day3 =
+  testGroup
+    "Day 3"
+    [ testCase "Part 1"
+        $ forM_
+          [ ("#...#\n.....\n.....\n.....\n#...#", 1),
+            (".#..#\n.....\n.....\n.#..#\n.....", 1),
+            (".....\n.....\n.##..\n.##..\n.....", 1),
+            ("#.###\n.##.#\n##.##\n.#.#.\n.##.#", 1),
+            ("#..#\n.##.\n.##.\n#..#", 2),
+            ("#...#\n.....\n..#.#\n.....\n#.#.#", 2),
+            ("#...#..\n.......\n..#...#\n.......\n#...#..\n.......\n..#...#", 2),
+            (".##..\n.##.#\n.....\n#.##.\n..##.", 2),
+            ("#.#.#\n.....\n#.#.#\n.....\n#.#.#", 5),
+            ("#####\n#####\n#####\n#####\n#####", 30)
+          ]
+        $ \(inStr, expected) -> do
+          inpt <- Day3.parse inStr
+          expected @=? Day3.part1 inpt
     ]

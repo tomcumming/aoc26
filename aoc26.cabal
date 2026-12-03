@@ -18,6 +18,7 @@ library
     exposed-modules:
         AOC.Day1
         AOC.Day2
+        AOC.Day3
         AOC.Repl
         AOC.Utils
 
