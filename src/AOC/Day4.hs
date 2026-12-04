@@ -1,4 +1,4 @@
-module AOC.Day4 (parse, part1) where
+module AOC.Day4 (parse, part1, part2) where
 
 import Control.Category ((>>>))
 import Data.Char (toUpper)
@@ -51,3 +51,6 @@ part1 = fmap (index >>> shortestRep) >>> sum
         & foldMap (S.size >>> Max)
         & getMax
         & (<= 1)
+
+part2 :: [[Maybe Colour]] -> Int
+part2 = concat >>> pure >>> part1
