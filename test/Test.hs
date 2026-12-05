@@ -4,6 +4,7 @@ import AOC.Day1 qualified as Day1
 import AOC.Day2 qualified as Day2
 import AOC.Day3 qualified as Day3
 import AOC.Day4 qualified as Day4
+import AOC.Day5 qualified as Day5
 import Data.Foldable (forM_)
 import Test.Tasty (TestTree, defaultMain, testGroup)
 import Test.Tasty.HUnit (testCase, (@=?))
@@ -16,7 +17,8 @@ main =
       [ day1,
         day2,
         day3,
-        day4
+        day4,
+        day5
       ]
 
 day1 :: TestTree
@@ -111,4 +113,13 @@ day4 =
         $ \(inStr, expected) -> do
           inpt <- Day4.parse inStr
           expected @=? Day4.part2 inpt
+    ]
+
+day5 :: TestTree
+day5 =
+  testGroup
+    "Day 5"
+    [ testCase "Part 1" $ do
+        buttons <- Day5.parse "[9] [*9] [/2] [1->9] [oct] [bksp]"
+        4268 @=? Day5.part1 buttons
     ]
