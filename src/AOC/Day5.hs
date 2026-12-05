@@ -1,7 +1,7 @@
 module AOC.Day5
   ( parse,
     part1,
-    reachable,
+    part2,
   )
 where
 
@@ -52,16 +52,30 @@ parse = T.words >>> traverse parseButton
         & maybe ("Could not parse button: " <> show inBtn & fail) pure
 
 part1 :: [Button] -> Int
-part1 bs = reachable bs 3 (S.singleton 0) & foldMap Sum & getSum
+part1 bs = reachableIn bs 3 (S.singleton 0) & foldMap Sum & getSum
 
-reachable :: [Button] -> Int -> S.Set Int -> S.Set Int
-reachable bs presses origins
+part2 :: [Button] -> Int
+part2 bs = reachable bs (S.singleton 0) & foldMap Sum & getSum
+
+reachable :: [Button] -> S.Set Int -> S.Set Int
+reachable bs ins
+  | S.size next > S.size ins = reachable bs next
+  | otherwise = ins
+  where
+    next =
+      doButton <$> bs <*> S.toList ins
+        & S.fromList
+        & S.filter (< 10_000)
+        & (<> ins)
+
+reachableIn :: [Button] -> Int -> S.Set Int -> S.Set Int
+reachableIn bs presses origins
   | presses <= 0 = origins
   | otherwise =
       doButton <$> bs <*> S.toList origins
         & S.fromList
         & (<> origins)
-        & reachable bs (pred presses)
+        & reachableIn bs (pred presses)
 
 doButton :: Button -> Int -> Int
 doButton = \case

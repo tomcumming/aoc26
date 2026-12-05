@@ -121,5 +121,8 @@ day5 =
     "Day 5"
     [ testCase "Part 1" $ do
         buttons <- Day5.parse "[9] [*9] [/2] [1->9] [oct] [bksp]"
-        4268 @=? Day5.part1 buttons
+        4268 @=? Day5.part1 buttons,
+      testCase "Part 2" $ do
+        buttons <- Day5.parse "[9] [*9] [/2] [1->9] [oct] [bksp]"
+        35332647 @=? Day5.part2 buttons
     ]
