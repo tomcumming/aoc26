@@ -1,4 +1,4 @@
-module AOC.Utils (readFail) where
+module AOC.Utils (readFail, readTextMaybe) where
 
 import Control.Category ((>>>))
 import Data.Function ((&))
@@ -10,3 +10,6 @@ readFail =
   T.unpack >>> \s ->
     readMaybe s
       & maybe ("Can't read " <> take 10 (show s) & fail) pure
+
+readTextMaybe :: (Read a) => T.Text -> Maybe a
+readTextMaybe = T.unpack >>> readMaybe

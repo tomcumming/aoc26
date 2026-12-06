@@ -5,12 +5,12 @@ module AOC.Day5
   )
 where
 
+import AOC.Utils (readTextMaybe)
 import Control.Category ((>>>))
 import Data.Function ((&))
 import Data.Monoid (Sum (Sum), getSum)
 import Data.Set qualified as S
 import Data.Text qualified as T
-import Text.Read (readMaybe)
 
 data Button
   = Append Int
@@ -24,8 +24,6 @@ data Button
 parse :: T.Text -> IO [Button]
 parse = T.words >>> traverse parseButton
   where
-    readTextMaybe = T.unpack >>> readMaybe
-
     parseButton :: T.Text -> IO Button
     parseButton inBtn =
       inBtn
