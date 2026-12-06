@@ -5,6 +5,7 @@ import AOC.Day2 qualified as Day2
 import AOC.Day3 qualified as Day3
 import AOC.Day4 qualified as Day4
 import AOC.Day5 qualified as Day5
+import AOC.Day6 qualified as Day6
 import Data.Foldable (forM_)
 import Test.Tasty (TestTree, defaultMain, testGroup)
 import Test.Tasty.HUnit (testCase, (@=?))
@@ -18,7 +19,8 @@ main =
         day2,
         day3,
         day4,
-        day5
+        day5,
+        day6
       ]
 
 day1 :: TestTree
@@ -125,4 +127,13 @@ day5 =
       testCase "Part 2" $ do
         buttons <- Day5.parse "[9] [*9] [/2] [1->9] [oct] [bksp]"
         35332647 @=? Day5.part2 buttons
+    ]
+
+day6 :: TestTree
+day6 =
+  testGroup
+    "Day 6"
+    [ testCase "Part 1" $ do
+        paths <- Day6.parse "7-8\n6-9,8\n1-4,6\n5-7,6,2\n9-2,4\n3-1\n8-3"
+        toEnum 6 @=? Day6.part1 paths
     ]
