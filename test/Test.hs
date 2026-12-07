@@ -6,6 +6,7 @@ import AOC.Day3 qualified as Day3
 import AOC.Day4 qualified as Day4
 import AOC.Day5 qualified as Day5
 import AOC.Day6 qualified as Day6
+import AOC.Day7 qualified as Day7
 import Data.Foldable (forM_)
 import Data.Map qualified as M
 import Test.Tasty (TestTree, defaultMain, testGroup)
@@ -21,7 +22,8 @@ main =
         day3,
         day4,
         day5,
-        day6
+        day6,
+        day7
       ]
 
 day1 :: TestTree
@@ -146,4 +148,13 @@ day6 =
                   (toEnum 3, Day6.V2 12 20)
                 ]
         Just (Day6.V2 12 22) @=? Day6.part2 reference paths M.!? toEnum 7
+    ]
+
+day7 :: TestTree
+day7 =
+  testGroup
+    "Day 7"
+    [ testCase "Part 1" $ do
+        cs <- Day7.parse "A is at 10606,13707\nB is +17,-161 from A\nC is -91,+60 from D\nE is at 10379,13888\nG is +0,-0 from H\nSHOVEL is between F and C\nF is at 9960,13817\nD is between E and B\n"
+        Day7.V2 10185 13797 @=? Day7.part1 cs
     ]

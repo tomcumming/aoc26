@@ -22,6 +22,7 @@ library
         AOC.Day4
         AOC.Day5
         AOC.Day6
+        AOC.Day7
         AOC.Repl
         AOC.Utils
 
