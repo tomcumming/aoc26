@@ -10,7 +10,7 @@ common shared
     default-language: GHC2024
     default-extensions: OverloadedStrings
     ghc-options: -Wall
-    build-depends: base, text, containers
+    build-depends: base, text, containers, linear
 
 library
     import: shared

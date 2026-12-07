@@ -7,6 +7,7 @@ import AOC.Day4 qualified as Day4
 import AOC.Day5 qualified as Day5
 import AOC.Day6 qualified as Day6
 import Data.Foldable (forM_)
+import Data.Map qualified as M
 import Test.Tasty (TestTree, defaultMain, testGroup)
 import Test.Tasty.HUnit (testCase, (@=?))
 
@@ -135,5 +136,14 @@ day6 =
     "Day 6"
     [ testCase "Part 1" $ do
         paths <- Day6.parse "7-8\n6-9,8\n1-4,6\n5-7,6,2\n9-2,4\n3-1\n8-3"
-        toEnum 6 @=? Day6.part1 paths
+        toEnum 6 @=? Day6.part1 paths,
+      testCase "Part 2" $ do
+        paths <- Day6.parse "7-8\n6-9,8\n1-4,6\n5-7,6,2\n9-2,4\n3-1\n8-3"
+        let reference =
+              M.fromList
+                [ (toEnum 1, Day6.V2 11 20),
+                  (toEnum 2, Day6.V2 10 22),
+                  (toEnum 3, Day6.V2 12 20)
+                ]
+        Just (Day6.V2 12 22) @=? Day6.part2 reference paths M.!? toEnum 7
     ]
