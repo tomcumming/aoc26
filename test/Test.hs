@@ -167,5 +167,8 @@ day8 =
     "Day 8"
     [ testCase "Part 1" $ do
         cs <- Day8.parse "Seed: abcde\nPassword start: 60\nPassword length: 8\n"
-        "dceacbed" @=? Day8.part1 cs
+        "dceacbed" @=? Day8.part1 cs,
+      testCase "Part 2" $ do
+        cs <- Day8.parse "Seed: abcde\nPassword start: 60\nPassword length: 8\n"
+        "edebcaac" @=? Day8.part2 cs
     ]

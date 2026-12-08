@@ -1,4 +1,4 @@
-module AOC.Day8 (parse, part1) where
+module AOC.Day8 (parse, part1, part2) where
 
 import AOC.Utils (readFail)
 import Control.Category ((>>>))
@@ -23,24 +23,43 @@ parse =
 
 part1 :: Input -> T.Text
 part1 Input {..} =
-  growUntil required inputSeed
-    & T.drop (pred inputStart)
-    & T.take inputLength
+  [pred inputStart ..]
+    & take inputLength
+    & fmap go
+    & T.pack
   where
-    required = pred inputStart + inputLength
+    go :: Int -> Char
+    go i
+      | i < T.length inputSeed = T.index inputSeed i
+      | otherwise = stepBack (T.length inputSeed) i & go
 
-growUntil :: Int -> T.Text -> T.Text
-growUntil l = go 0
-  where
-    go n s
-      | T.length s >= l = s
-      | otherwise = go (1 + n) (growStep n s)
+part2 :: Input -> T.Text
+part2 inpt =
+  inpt {inputStart = inputStart inpt + 100_000_000_000_000}
+    & part1
 
-growStep :: Int -> T.Text -> T.Text
-growStep n s =
-  T.drop n s
-    & T.take (1 + n)
-    & T.reverse
-    & (s <>)
+stepBack :: Int -> Int -> Int
+stepBack size n
+  | i < 0 = error "stepBack: out of range!"
+  | otherwise = j + l - 1 -- gross, but it works!
   where
-    _ = T.drop n s
+    i = 1 + n - size
+    j = triangularRoot i
+    k = triangularSize j
+    l = k - i
+
+triangularSize :: Int -> Int
+triangularSize n =
+  n * (n + 1)
+    & (`div` 2)
+
+-- Thanks wikipedia
+triangularRoot :: Int -> Int
+triangularRoot x =
+  realToFrac @Int @Double x
+    & (* 8)
+    & (+ 1)
+    & sqrt
+    & (subtract 1)
+    & (/ 2)
+    & ceiling
